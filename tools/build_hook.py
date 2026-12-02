@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "lib"
 HOME = Path.home()
-JDKS = [HOME / "jdk-17",
+JDKS = [HOME / "Documents/Codex/2026-10-04/so/work/local-jvm/jdk-17.0.20.1+1",
+        HOME / "OneDrive/문서/ChatGPT/kia 자동잠금/analysis/tools/.toolchain/jdk17"]
 D8 = HOME / ".local/share/android-sdk/build-tools/35.0.1/lib/d8.jar"
 OUT = ROOT / "out" / "hook" / "ccnc-svm-hook.jar"
 THEME = ROOT / "lib" / "theme" / "ccnc-theme-hook.jar"   # built ccNC theme DEX (personal use only)

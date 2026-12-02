@@ -3,7 +3,7 @@
 #   bash research/k8-ccnc-svm/tools/install-combined.sh <차IP>
 set -uo pipefail
 export MSYS_NO_PATHCONV=1
-ADB=${ADB:-adb}
+ADB=${ADB:-/c/Users/dlatn/.local/share/android-sdk/platform-tools/adb.exe}
 HERE=$(cd "$(dirname "$0")" && pwd)
 H=$(ls -t "$HERE"/../out/seogaemo/ccnc-svm-5w-*.hsm | head -1)
 SG=/data/nemesis/apps/hmg-seogaemo/bin/hmg-seogaemo-root

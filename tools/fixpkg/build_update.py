@@ -6,7 +6,7 @@ hsm = sorted((H.parents[1] / "out" / "seogaemo").glob("ccnc-svm-5w-*.hsm"), key=
 data = hsm.read_bytes(); sha = hashlib.sha256(data).hexdigest()
 T = (2026, 11, 19, 0, 0, 0)
 desc = "\n".join(["[nemesis]", "version=1.1", "id=k8svm.fix", "name=K8 SVM Fix", "type=service",
-    "package-version=0.2.1", 'short-desc="One-shot: update ccnc-svm-5w at boot"',
+    "package-version=0.2.2", 'short-desc="One-shot: update ccnc-svm-5w at boot"',
     "os=any", "models=any", "", "[service.0]", "name=fix", "kind=sh", "path=svc/update.sh",
     "uid=root", "mode=restart", ""])
 def e(n, m):
@@ -17,5 +17,5 @@ b = io.BytesIO()
 with zipfile.ZipFile(b, "w") as z:
     z.writestr(e("NEMESIS.data", 0o644), desc); z.writestr(e("svc/update.sh", 0o755), s)
     z.writestr(e("hsm/" + sha + ".hsm", 0o644), data)
-out = H.parents[1] / "out" / "k8svm.fix-0.2.1.zip"; out.write_bytes(b.getvalue())
+out = H.parents[1] / "out" / "k8svm.fix-0.2.2.zip"; out.write_bytes(b.getvalue())
 print(out.name, hsm.name, sha)

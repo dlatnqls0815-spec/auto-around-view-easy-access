@@ -16,12 +16,13 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path.home()
-JDKS = [HOME / "jdk-17",
+JDKS = [HOME / "Documents/Codex/2026-10-04/so/work/local-jvm/jdk-17.0.20.1+1",
+        HOME / "OneDrive/문서/ChatGPT/kia 자동잠금/analysis/tools/.toolchain/jdk17"]
 D8 = HOME / ".local/share/android-sdk/build-tools/35.0.1/lib/d8.jar"
 NEM = ROOT / "autosel" / "nemesis"
 OUT = ROOT / "out"
 PACKAGE_ID = "k8avs.auto"
-PACKAGE_VERSION = "0.1.2"
+PACKAGE_VERSION = "0.1.4"
 ZIP_TIME = (2026, 11, 19, 0, 0, 0)
 MAIN_CLASS = b"Lio/github/k8svm/auto/AutoMain;"
 
@@ -34,7 +35,7 @@ DESCRIPTOR = "\n".join([
     "package-version=" + PACKAGE_VERSION,
     'short-desc="K8 camera key while driving opens the around view"',
     'detailed-desc="Presses the stock rear camera and around view buttons after the camera key. '
-    'persist.sys.k8avs.on=0 turns it off. Use at your own risk."',
+    'Set persist.sys.k8avs.dlow and dhigh separately for each D speed range."',
     "os=any",
     "models=any",
     "postinstall=scripts/postinstall.sh",
@@ -98,8 +99,6 @@ def main():
         z.writestr(entry("scripts/postinstall.sh", 0o755), script(NEM / "scripts" / "postinstall.sh"))
         z.writestr(entry("bin/k8avs.dex", 0o644), d)
     OUT.mkdir(exist_ok=True)
-    for stale in OUT.glob(PACKAGE_ID + "-*.zip"):
-        stale.unlink()
     path = OUT / (PACKAGE_ID + "-" + PACKAGE_VERSION + ".zip")
     path.write_bytes(buf.getvalue())
     print("zip=%s\nzip_sha256=%s\ndex_bytes=%d" % (path, hashlib.sha256(buf.getvalue()).hexdigest(), len(d)))

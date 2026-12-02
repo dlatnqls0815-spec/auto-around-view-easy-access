@@ -120,9 +120,9 @@ public class SvmOverlayEntry extends ModEntry {
             String savedStart = ctx.settingString("nav_try", "off");
             // A 0.1.8 card save can include test_on=off. Give the default-on panel its own toggle.
             boolean testOn = ctx.settingBoolean("panel_on", true);
-            boolean splitKeep = ctx.settingBoolean("split_keep", true);
+            boolean splitKeep = ctx.settingBoolean("split_keep", false); // 0.2.7: off by default (hidden split window took nav touches)
             boolean record = ctx.settingBoolean("record", true);
-            autoOn = ctx.settingBoolean("auto_on", true);
+            autoOn = false; // 0.2.7: around view auto select is done by the NEMESIS package k8nm.bundle, never here
             width = width(ctx.settingString("width", "640"));
             String shape = ctx.settingString("shape", "full");
             panelStart = testOn; splitStart = splitKeep; shapeStart = shape;
@@ -142,7 +142,6 @@ public class SvmOverlayEntry extends ModEntry {
             if (systemOk && avmOk && state.needsReverseStatus()) checkInitialPark(cl, app.context);
             if (navi) {
                 ThemeSide.install(cl);
-                BarOffset.install(cl);
                 if (!NavStart.supports(start)) return;
                 nav = new NavStart(app.context, start, bootId);
                 nav.register();
