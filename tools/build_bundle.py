@@ -33,11 +33,11 @@ NEM = ROOT / "bundle" / "nemesis"
 OUT = ROOT / "out" / "bundle"
 
 PACKAGE_ID = "k8nm.bundle"
-PACKAGE_VERSION = "0.2.3"
+PACKAGE_VERSION = "0.2.4"
 ZIP_TIME = (2026, 11, 20, 0, 0, 0)
-SHORT_DESC = "K8 driver easy access + around view + PDW guard (NEMESIS)"
-DETAILED_DESC = ("NEMESIS only, no Seogaemo. Driver easy access, around view auto select, "
-                 "and stop PDW delay with unverified safe-guard (dry-run by default). "
+SHORT_DESC = "K8 driver easy access + around view auto select (NEMESIS)"
+DETAILED_DESC = ("NEMESIS only, no Seogaemo. Driver easy access and around view auto select "
+                 "(D gear below/above 10 km/h, by BCM vehicle speed). "
                  "Settings in the head unit app. Remove k8ea.access and k8avs.auto first. Use at your own risk.")
 # Seogaemo install order: theme+panel hook first, then the two cards.
 MODULES = [("ccnc-svm-5w", ROOT / "out" / "seogaemo"), ("ccnc-svm-set", ROOT / "out" / "seogaemo"),
