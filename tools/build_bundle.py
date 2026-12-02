@@ -64,7 +64,7 @@ def descriptor():
     if len(SHORT_DESC) > 64 or len(DETAILED_DESC) > 256:
         raise SystemExit("NEMESIS description limit exceeded")
     return "\n".join([
-        "[nemesis]", "version=1.1", "id=" + PACKAGE_ID, "name=K8 Auto Around View + Easy Access", "type=application,service",
+        "[nemesis]", "version=1.1", "id=" + PACKAGE_ID, "name=Auto Around View + Easy Access", "type=application,service",
         "package-version=" + PACKAGE_VERSION, 'short-desc="' + SHORT_DESC + '"', 'detailed-desc="' + DETAILED_DESC + '"',
         "os=any", "models=any", "postinstall=scripts/postinstall.sh", "",
         "[app.0]", "kind=apk", "path=app/k8-ea-hu.apk", "package=io.github.k8ea.hu",
