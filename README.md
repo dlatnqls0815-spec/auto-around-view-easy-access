@@ -1,4 +1,6 @@
-# k8nm-bundle
+# Auto Around View + Easy Access
+
+NEMESIS package `k8nm.bundle` (store name "Auto Around View + Easy Access"): around view auto select by vehicle speed and driver seat easy access while the engine is on.
 
 K8 (Gen5W) NEMESIS bundle: now-playing bar vertical offset, easy access, around-view auto select.
 Source only. The ccNC theme (blackr), APKs, DEX, .hsm modules and build libraries are NOT included and must not be redistributed.
