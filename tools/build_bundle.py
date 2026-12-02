@@ -33,9 +33,9 @@ NEM = ROOT / "bundle" / "nemesis"
 OUT = ROOT / "out" / "bundle"
 
 PACKAGE_ID = "k8nm.bundle"
-PACKAGE_VERSION = "0.2.4"
+PACKAGE_VERSION = "0.2.5"
 ZIP_TIME = (2026, 11, 20, 0, 0, 0)
-SHORT_DESC = "K8 driver easy access + around view auto select (NEMESIS)"
+SHORT_DESC = "Auto around view selection + driver easy access with engine on"
 DETAILED_DESC = ("NEMESIS only, no Seogaemo. Driver easy access and around view auto select "
                  "(D gear below/above 10 km/h, by BCM vehicle speed). "
                  "Settings in the head unit app. Remove k8ea.access and k8avs.auto first. Use at your own risk.")
@@ -64,7 +64,7 @@ def descriptor():
     if len(SHORT_DESC) > 64 or len(DETAILED_DESC) > 256:
         raise SystemExit("NEMESIS description limit exceeded")
     return "\n".join([
-        "[nemesis]", "version=1.1", "id=" + PACKAGE_ID, "name=K8 Integrated", "type=application,service",
+        "[nemesis]", "version=1.1", "id=" + PACKAGE_ID, "name=K8 Auto Around View + Easy Access", "type=application,service",
         "package-version=" + PACKAGE_VERSION, 'short-desc="' + SHORT_DESC + '"', 'detailed-desc="' + DETAILED_DESC + '"',
         "os=any", "models=any", "postinstall=scripts/postinstall.sh", "",
         "[app.0]", "kind=apk", "path=app/k8-ea-hu.apk", "package=io.github.k8ea.hu",
